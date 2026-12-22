@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dilma Manaal · Data Engineer</title>
+<link href="https://api.fontshare.com/v2/css?f[]=clash-display@600,700&f[]=cabinet-grotesk@400,500,700,800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<style>
+@property --w{syntax:"<length>";inherits:true;initial-value:0px}
+@property --h{syntax:"<length>";inherits:true;initial-value:0px}
+@property --d{syntax:"<length>";inherits:true;initial-value:0px}
+@property --cx{syntax:"<length>";inherits:true;initial-value:0px}
+@property --cy{syntax:"<length>";inherits:true;initial-value:0px}
+@property --span{syntax:"<length>";inherits:true;initial-value:0px}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--e:cubic-bezier(.55,0,.25,1);--pad:48px}
+html,body{height:100%;overflow:hidden}
+body{display:flex;flex-direction:column}
+nav{flex:none}
+body{font-family:"Cabinet Grotesk",system-ui,sans-serif;color:#fff;background:linear-gradient(#0f74e0,#1f93f2 55%,#46b8ff)}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:linear-gradient(90deg,#ffffff14 1px,transparent 1px) 0 0/44px 44px,linear-gradient(#ffffff14 1px,transparent 1px) 0 0/44px 44px}
+h2,.back,.lab,.talk,.logo b{font-family:"Clash Display",system-ui,sans-serif}
+nav{position:relative;z-index:2;height:72px;padding:0 var(--pad);display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+.logo{width:112px;mix-blend-mode:screen}
+.logo img{width:100%;display:block;filter:invert(1)}
+.logo b{font-size:30px}
+.links{display:flex;gap:28px}
+.links button{font:700 15px "Cabinet Grotesk",sans-serif;color:#e6f3ff;background:none;border:0;cursor:pointer;padding:8px 2px}
+.talk{justify-self:end;color:#fff;font-weight:600;text-decoration:none}
+:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}
+main{position:relative;flex:1;min-height:0;overflow:hidden;overflow:clip}
+.back{position:absolute;top:58%;left:50%;transform:translate(-50%,-50%);font-weight:700;font-size:clamp(90px,19vw,330px);letter-spacing:-.04em}
+.depot{position:absolute;left:var(--pad);top:48px;font-size:11px;font-weight:800;letter-spacing:.2em;color:#d7ecff}
+.depot i{font-style:normal;color:#ffd23f}
+.pill{position:absolute;bottom:14px;left:50%;translate:-50%;z-index:200;pointer-events:none;white-space:nowrap;padding:8px 18px;border-radius:99px;background:#ffffff2e;backdrop-filter:blur(8px);font-size:12px;font-weight:800;letter-spacing:.14em}
+
+.c{position:absolute;left:0;top:0;width:0;height:0;perspective:1600px;transition:translate var(--t,0s) var(--e)}
+.box{position:absolute;width:var(--w);height:var(--h);left:calc(var(--w)/-2);top:calc(var(--h)/-2);transform-style:preserve-3d;transition:--w var(--t,0s) var(--e),--h var(--t,0s) var(--e),--d var(--t,0s) var(--e),transform var(--t,0s) var(--e),translate .2s}
+.c:not(.open):has(.hit:is(:hover,:focus-visible)) .box{translate:0 -10px}
+.f{position:absolute;left:50%;top:50%;border:1px solid #0004;background:repeating-linear-gradient(90deg,#ffffff24 0 5px,transparent 5px 10px,#00000026 10px 15px,transparent 15px 20px) var(--col)}
+.bk,.l,.r,.tp,.bt{translate:-50% -50%}
+.bk{width:var(--w);height:var(--h);transform:rotateY(180deg) translateZ(calc(var(--d)/2))}
+.l,.r{width:var(--d);height:var(--h);background-color:var(--dk)}
+.l::after,.r::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;background:#0006}
+.l{transform:rotateY(-90deg) translateZ(calc(var(--w)/2))}
+.r{transform:rotateY(90deg) translateZ(calc(var(--w)/2))}
+.tp,.bt{width:var(--w);height:var(--d)}
+.tp{transform:rotateX(90deg) translateZ(calc(var(--h)/2))}
+.bt{transform:rotateX(-90deg) translateZ(calc(var(--h)/2));background-color:var(--dk)}
+.front{position:absolute;inset:0;transform:translateZ(calc(var(--d)/2));transform-style:preserve-3d}
+.door{position:absolute;top:0;width:50%;height:100%;transform-style:preserve-3d;transition:transform var(--door,0s) cubic-bezier(.4,1.35,.55,1);pointer-events:none}
+.dl{left:0;transform-origin:left}.dr{right:0;transform-origin:right}
+.open .dl{transform:rotateY(-122deg)}.open .dr{transform:rotateY(122deg)}
+.out,.inn{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden;border:1px solid #0005}
+.out{background:repeating-linear-gradient(90deg,#ffffff24 0 5px,transparent 5px 10px,#00000026 10px 15px,transparent 15px 20px) var(--col)}
+.inn{background:repeating-linear-gradient(90deg,#0003 0 8px,transparent 8px 18px) var(--dk);transform:rotateY(180deg)}
+.dl .out{border-right:2px solid #0008}.dr .out{border-left:2px solid #0008}
+.lab{position:absolute;top:calc(var(--h)*.09);left:calc(var(--w)*.05);width:var(--w);font-weight:700;font-size:calc(var(--h)*.28);line-height:.84;text-transform:uppercase;white-space:pre}
+.dr .lab{left:calc(var(--w)*-.45)}
+.tag{position:absolute;right:8px;bottom:7px;font-size:calc(var(--h)*.085);font-weight:800;letter-spacing:.18em}
+.hit{position:absolute;inset:0;width:100%;background:none;border:0;cursor:pointer;transform:translateZ(1px)}
+.box{pointer-events:none}.hit,.in{pointer-events:auto}
+.in{overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--acc) #ffffff1a}
+.hit:focus-visible{outline-offset:-6px}
+.open .hit{visibility:hidden}
+.in{position:absolute;inset:3px;transform:translateZ(calc(var(--d)/2 - 1px));background:repeating-linear-gradient(90deg,#ffffff08 0 8px,transparent 8px 20px),#0d1836;overflow:auto;display:flex;visibility:hidden;opacity:0;color:#e4e9f5;font-size:max(11px,calc(var(--w)/48));line-height:1.4;text-align:center}
+.open .in{visibility:visible;opacity:1;transition:opacity .5s .25s}
+.body{margin:auto;padding:1.2em 1.6em;width:100%}
+.kick{color:var(--acc);font-weight:800;letter-spacing:.14em;font-size:.85em}
+h2{font-size:2.5em;line-height:1.05;margin:.1em 0 .35em;outline:0}
+h2 em{font-family:"Instrument Serif",serif;font-weight:400;color:var(--acc)}
+.body p{margin-bottom:.7em}
+.body ul{list-style:none;text-align:left}
+.body li{margin-bottom:.5em;padding-left:.8em;border-left:2px solid var(--acc)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:.5em;margin:.6em 0 1em;font-size:.85em}
+.stats b{display:block;font-size:2.2em;color:var(--acc)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:.8em;text-align:left}
+.two b{display:block;color:var(--acc)}
+.mail{display:inline-block;background:var(--col);color:#fff;font-weight:800;text-decoration:none;padding:.7em 1.3em;border-radius:99px;border:2px solid #fff6;overflow-wrap:anywhere}
+
+.claw,.claw *{position:absolute}
+.claw{inset:0;z-index:150;pointer-events:none;transition:--cx var(--t,0s) var(--e),--cy var(--t,0s) var(--e),--span var(--t,0s) var(--e)}
+.white,.car,.head,.arm,.fin{background:linear-gradient(#fff,#d5dbe5);box-shadow:0 5px 12px #06367a55}
+.rail{left:0;right:0;top:14px;height:16px}
+.rail::after{content:"";position:absolute;left:0;right:0;top:7px;border-top:2px dashed #8b97aa66}
+.car{left:calc(var(--cx) - 34px);top:5px;width:68px;height:34px;border-radius:12px}
+.car::before,.car::after{content:"";position:absolute;left:12px;top:12px;width:9px;height:9px;border-radius:50%;background:#7c899d}
+.car::after{left:47px}
+.rod{left:calc(var(--cx) - 5px);top:38px;width:10px;height:max(0px,calc(var(--cy) - 50px));background:linear-gradient(90deg,#8d97a6,#fff,#8d97a6)}
+.head{left:calc(var(--cx) - 36px);top:calc(var(--cy) - 17px);width:72px;height:34px;border-radius:13px;z-index:2}
+.arm{left:calc(var(--cx) - var(--span)/2);top:calc(var(--cy) - 5px);width:var(--span);height:10px;border-radius:6px}
+.fin{top:calc(var(--cy) - 5px);width:12px;height:var(--fl,80px);border-radius:7px;transform-origin:50% 6px;transition:rotate .35s cubic-bezier(.3,1.9,.5,1),height var(--t,0s) var(--e)}
+.f1{left:calc(var(--cx) - var(--span)/2 - 6px)}.f2{left:calc(var(--cx) + var(--span)/2 - 6px)}
+.claw.spread .f1{rotate:16deg}.claw.spread .f2{rotate:-16deg}
+
+@media(max-width:700px){
+:root{--pad:14px}
+nav{height:104px;grid-template-columns:1fr 1fr;grid-template-rows:60px 40px}
+.logo{width:92px}.talk{grid-column:2;grid-row:1}
+.links{grid-column:1/3;grid-row:2;justify-content:center}
+.depot,.pill{display:none}
+.lab{font-size:calc(var(--h)*.25)}
+.in{font-size:max(11px,calc(var(--w)/30))}
+.two{gap:.5em}.stats{grid-template-columns:1fr 1fr}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+</style>
+</head>
+<body>
+<nav>
+  <div class="logo"><img src="logo.png" alt="Dilma" onerror="this.parentNode.innerHTML='<b>Dilma</b>'"></div>
+  <div class="links"><button data-go="1">Work</button><button data-go="2">About</button><button data-go="3">Process</button><button data-go="6">Contact</button></div>
+  <a class="talk" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=dilmamanaal999@gmail.com" target="_blank" rel="noopener">Let’s Talk ↗</a>
+</nav>
+<main>
+  <div class="back" aria-hidden="true">PORTFOLIO</div>
+  <p class="depot">DILMA’S DEPOT · <i>7 CONTAINERS</i> · 2026</p>
+  <div class="claw spread" aria-hidden="true"><div class="white rail"></div><div class="rod"></div><div class="car"></div><div class="arm"></div><div class="fin f1"></div><div class="fin f2"></div><div class="head"></div></div>
+  <div class="pill">PICK A CONTAINER ↓</div>
+
+<template data-col="#e5322d" data-dk="#a91f1b" data-acc="#ff7a72" data-lab="PORT&#10;FOLIO" data-tag="DILMA">
+<p class="kick">01 / HELLO</p><h2 tabindex="-1">Hi, I’m <em>Dilma.</em></h2>
+<p>A vibe coder with a curious mind, building playful digital experiences. Every container in the pile holds a piece of my work.</p>
+</template>
+
+<template data-col="#f26a1f" data-dk="#b84a10" data-acc="#ff9a5c" data-lab="THE&#10;WORK" data-tag="02">
+<p class="kick">02 / SELECTED WORK</p><h2 tabindex="-1">The <em>Journey.</em></h2>
+<p><strong>Azure Data Engineer</strong></p>
+<div class="stats"><div><b>50+</b>ETL pipelines shipped</div><div><b>20M+</b>records processed</div><div><b>90%</b>faster execution</div><div><b>95%</b>less reprocessing</div></div>
+<ul>
+<li>Designed and deployed 50+ scalable ETL pipelines using Azure Data Factory and Databricks, processing 20M+ records with optimized Spark transformations.</li>
+<li>Engineered semantic search using Azure OpenAI vector embeddings, enabling accurate natural-language querying across product datasets in OpenSearch.</li>
+<li>Implemented watermark-based incremental loading, cutting daily reprocessing time by 95% and enabling efficient everyday data refresh.</li>
+<li>Built and maintained Bronze-to-Gold pipelines on Delta Lake and Unity Catalog, enabling reliable downstream analytics.</li>
+<li>Developed data validation, audit logging, and schema enforcement to keep production workflows reliable.</li>
+<li>Collaborated cross-functionally in an Agile (SAFe) environment, delivering on time using Jira and Confluence.</li>
+<li><strong>Zenwood Keyboard</strong> · a portfolio you click like a keyboard</li>
+<li><strong>Retro Portfolio Machine</strong> · a yellow computer that types my story</li>
+<li><strong>Portfolio Console</strong> · a graphite case with terminal keys</li>
+</ul>
+</template>
+
+<template data-col="#1d55d8" data-dk="#123a9c" data-acc="#7fa8ff" data-lab="ABOUT&#10;ME" data-tag="03">
+<p class="kick">03 / ABOUT ME</p><h2 tabindex="-1">A little about <em>me.</em></h2>
+<p>I’m a Data Engineer who designs and runs the pipelines that turn scattered source data into datasets people can actually query and trust.</p>
+<p>My day-to-day lives in Azure Data Factory and Databricks — building medallion-architecture pipelines (Bronze → Silver → Gold) on Delta Lake with Unity Catalog, tuning PySpark jobs for scale, and layering in semantic search with Azure OpenAI embeddings so teams can query product data in plain language.</p>
+<p>Outside of pipeline work, I completed the McKinsey Forward Program, sharpening how I structure problems and communicate with stakeholders — skills I bring back into how I scope and explain engineering decisions.</p>
+</template>
+
+<template data-col="#f6b919" data-dk="#c08a0a" data-acc="#ffd23f" data-lab="PRO&#10;CESS" data-tag="04">
+<p class="kick">04 / PROCESS</p><h2 tabindex="-1">The <em>Builds.</em></h2>
+<ul>
+<li><strong>AI-Powered Product Data Pipeline &amp; Semantic Search</strong><br>An end-to-end data engineering project that ingests product data, applies incremental ETL processing, stores validated records in SQLite, and enables natural language product search using Sentence Transformers and FAISS.<br><em>SQLite · Sentence Transformers · FAISS</em></li>
+<li><strong>Semantic Search</strong><br>Search for products using natural-language queries instead of relying only on exact keyword matching.</li>
+<li><strong>Intelligent Short Answer Scoring &amp; Feedback</strong><br>An NLP model using BERT and TF-IDF to evaluate student short-answer responses and generate automated, consistent feedback — with text preprocessing and feature engineering tuned to improve scoring accuracy.<br><em>Python · NLP · BERT · MySQL</em></li>
+<li><strong>Automated Resume Recommendation System</strong><br>A classification model that matches resumes to job descriptions, pulling candidate skill data live from the GitHub API to validate and enrich each match.<br><em>Python · Scikit-learn · GitHub API</em></li>
+</ul>
+</template>
+
+<template data-col="#97a1ad" data-dk="#6c7682" data-acc="#c3ccd8" data-lab="TOOL&#10;KIT" data-tag="05">
+<p class="kick">05 / TOOLKIT</p><h2 tabindex="-1">What’s in the <em>box.</em></h2>
+<div class="two">
+<p><b>Languages</b>Python, SQL, Java</p>
+<p><b>Data Engineering</b>PySpark, Apache Spark, Azure Data Factory, Databricks, Incremental Loading</p>
+<p><b>Cloud &amp; Data Platforms</b>Microsoft Azure, Azure Blob Storage, ADLS, Delta Lake, Unity Catalog, OpenSearch</p>
+<p><b>AI / LLM Tools</b>Azure OpenAI, Vector Embeddings, GitHub Copilot</p>
+<p><b>Concepts</b>Data Modeling, Data Warehousing, Medallion Architecture, Data Quality</p>
+<p><b>Tools</b>Git, Jira, Confluence, CI/CD, Agile (SAFe)</p>
+</div>
+</template>
+
+<template data-col="#e5322d" data-dk="#a91f1b" data-acc="#ff7a72" data-lab="MILE&#10;STONES" data-tag="06">
+<p class="kick">06 / CERTIFICATIONS</p><h2 tabindex="-1">The <em>Credentials.</em></h2>
+<ul>
+<li><strong>Azure Data Scientist Associate</strong><br>Microsoft · DP-100 · earned March 24, 2026 · expires March 25, 2027</li>
+<li><strong>Azure Fundamentals</strong><br>Microsoft · AZ-900 · earned March 4, 2025</li>
+<li><strong>Forward Program</strong><br>McKinsey.org · completed July 1, 2026</li>
+</ul>
+</template>
+
+<template data-col="#2546b8" data-dk="#172f80" data-acc="#8da5ff" data-lab="SAY&#10;HELLO" data-tag="07">
+<p class="kick">07 / SAY HELLO</p><h2 tabindex="-1">Got an <em>idea?</em></h2>
+<p>Have a project in mind, a half-formed idea, or just want to say hi?</p>
+<a class="mail" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=dilmamanaal999@gmail.com" target="_blank" rel="noopener">dilmamanaal999@gmail.com ↗</a>
+<p style="margin-top:.8em"><a class="mail" href="https://linkedin.com/in/dilma-manaal" target="_blank" rel="noopener">LinkedIn · dilma-manaal ↗</a></p>
+</template>
+</main>
+<script>
+const stage=document.querySelector('main'),claw=document.querySelector('.claw');
+const reduce=matchMedia('(prefers-reduced-motion:reduce)');
+const desk=[[.48,.66,-14,-24,6],[.13,.86,-16,28,16],[.36,.9,-12,-20,-10],[.6,.88,-14,24,12],[.86,.86,-16,-30,-14],[.25,.68,-14,30,-12],[.73,.68,-14,-26,16]];
+const phone=[[.5,.64],[.17,.91],[.5,.93],[.84,.9],[.2,.77],[.52,.79],[.82,.76]];
+const boxes=[...stage.querySelectorAll('template')].map((t,i)=>{
+  const c=document.createElement('div'),d=t.dataset;
+  c.className='c';
+  c.style.cssText=`--col:${d.col};--dk:${d.dk};--acc:${d.acc}`;
+  const door=s=>`<span class="door ${s}"><span class="out"><span class="lab">${d.lab}</span>${s=='dr'?`<span class="tag">${d.tag}</span>`:''}</span><span class="inn"></span></span>`;
+  c.innerHTML=`<div class="box"><i class="f bk"></i><i class="f l"></i><i class="f r"></i><i class="f tp"></i><i class="f bt"></i><div class="in" tabindex="0" inert><div class="body">${t.innerHTML}</div></div><div class="front" aria-hidden="true">${door('dl')}${door('dr')}</div><div class="front"><button class="hit" aria-label="Open the ${d.lab.replace('\n',' ').replace('MILE STONES','MILESTONES')} container"></button></div></div>`;
+  c.querySelector('button').onclick=()=>go(i);
+  stage.append(c);
+  return c;
+});
+let held=null,busy=false,next=null,S;
+const ms=t=>reduce.matches?0:t;
+const wait=t=>new Promise(r=>setTimeout(r,ms(t)));
+function size(){
+  const sw=stage.clientWidth,sh=stage.clientHeight,m=sw<=700;
+  const W=m?Math.min(170,sw*.38):Math.max(200,Math.min(310,sw*.2));
+  const small={w:W,h:W*(m?.6:.43),d:W*(m?.56:.4)};
+  const k=Math.min(m?2.4:1.95,(sw-(m?28:100))/W,(sh-112)/small.h);
+  S={sw,sh,m,small,big:{w:small.w*k,h:small.h*k,d:small.d*k}};
+}
+const low=(fy,z)=>Math.min(fy*S.sh,S.sh-z.h/2-z.d*.3-6);
+function place(i,big,t){
+  const c=boxes[i],z=big?S.big:S.small,p=desk[i];
+  const [fx,fy]=S.m?phone[i]:p;
+  const x=big?S.sw/2:fx*S.sw,y=big?92+z.h/2:low(fy,z);
+  const box=c.firstElementChild;
+  c.style.setProperty('--t',ms(t)+'ms');box.style.setProperty('--t',ms(t)+'ms');
+  c.style.translate=`${x}px ${y}px`;
+  c.style.zIndex=big?120:Math.round(fy*100);
+  for(const k of ['w','h','d'])box.style.setProperty('--'+k,z[k]+'px');
+  box.style.transform=big?'rotateX(-7deg) rotateY(-11deg)':`rotateX(${p[2]}deg) rotateY(${p[3]}deg) rotateZ(${p[4]}deg)`;
+}
+function grip(i,big){
+  const z=big?S.big:S.small,[fx,fy]=S.m?phone[i]:desk[i];
+  const y=big?92+z.h/2:low(fy,z);
+  return {x:big?S.sw/2:fx*S.sw,y:y-z.h/2-z.d*.15-18,span:z.w*1.06,fl:z.h*.65+z.d*.15+18};
+}
+function move(g,t){
+  claw.style.setProperty('--t',ms(t)+'ms');
+  claw.querySelectorAll('.fin').forEach(f=>f.style.setProperty('--t',ms(t)+'ms'));
+  claw.style.setProperty('--cx',g.x+'px');claw.style.setProperty('--cy',g.y+'px');
+  claw.style.setProperty('--span',g.span+'px');claw.style.setProperty('--fl',g.fl+'px');
+}
+function doors(i,open){
+  const c=boxes[i];
+  c.style.setProperty('--door',ms(open?750:450)+'ms');
+  c.classList.toggle('open',open);
+  c.querySelector('.in').inert=!open;
+  c.querySelector('.hit').tabIndex=open?-1:0;
+}
+async function go(i){
+  if(busy){next=i;return}
+  if(i===held)return;
+  busy=true;
+  if(held!==null){
+    doors(held,false);await wait(450);
+    place(held,false,850);move(grip(held,false),850);await wait(850);
+    claw.classList.add('spread');await wait(240);
+    held=null;
+  }
+  const above=grip(i,false);above.y=Math.min(above.y,70);
+  move(above,750);await wait(750);
+  move(grip(i,false),560);await wait(560);
+  claw.classList.remove('spread');await wait(240);
+  held=i;
+  place(i,true,950);move(grip(i,true),950);await wait(950);
+  doors(i,true);await wait(750);
+  boxes[i].querySelector('h2').focus({preventScroll:true});
+  busy=false;
+  if(next!==null){const n=next;next=null;go(n)}
+}
+function layout(){
+  size();
+  boxes.forEach((_,i)=>place(i,i===held,0));
+  move(held===null?{x:S.sw/2,y:80,span:S.small.w*1.06,fl:S.small.h}:grip(held,true),0);
+}
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(+b.dataset.go));
+addEventListener('keydown',e=>{if(e.key==='Escape')go(0)});
+addEventListener('resize',layout);
+layout();
+setTimeout(()=>go(0),500);
+</script>
+</body>
+</html>
